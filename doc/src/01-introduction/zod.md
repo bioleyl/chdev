@@ -10,7 +10,7 @@
 
 Zod est utilisé dans le package `common/` pour partager les schémas de validation entre le **backend** et le **frontend** :
 
-- **Backend** : Valide les requêtes entrantes (body, params, query) avant de les traiter
+- **Backend** : Valide les requêtes entrantes (`body`, `params`, `query`) avant de les traiter
 - **Frontend** : Valide les formulaires avant de les envoyer à l'API
 
 Un seul schéma, deux utilisations — plus de dérive entre les validations.
@@ -69,7 +69,7 @@ try {
 
 Les schémas sont dans `common/src/schemas/` et exportés via `common/src/index.ts` :
 
-```
+```bash
 common/src/schemas/
 ├── auth.schema.ts       # Login, JwtPayload, LoginResponse
 ├── client.schema.ts     # Client, CreateClientInput, UpdateClientInput

@@ -9,7 +9,7 @@
 ### Pourquoi TypeScript ?
 
 | Sans TypeScript (JavaScript) | Avec TypeScript |
-|-------------------------------|-----------------|
+| ------------------------------- | ----------------- |
 | Les erreurs de type apparaissent **à l'exécution** | Les erreurs de type sont détectées **à la compilation** |
 | Autocomplétion limitée dans l'éditeur | Autocomplétion intelligente (IntelliSense) |
 | Refactorisation risquée | Refactorisation sécurisée (le compilateur signale les usages cassés) |
@@ -77,7 +77,7 @@ function additionner(a: number, b: number): number {
 }
 ```
 
-### Syntaxe arrow function
+### Syntaxe `arrow function` ou *fonctions fléchées*
 
 ```typescript
 const additionner = (a: number, b: number): number => {
@@ -90,7 +90,7 @@ const additionner = (a: number, b: number): number => {
 Dans ce projet, les **arrow functions** sont privilégiées pour les fonctions stockées dans des variables. Voici les différences importantes :
 
 | Critère | Fonction classique | Arrow function |
-|---------|-------------------|----------------|
+| --------- | ------------------- | ---------------- |
 | Déclaration | `function nom() {}` | `const nom = () => {}` |
 | `this` | Bind dynamique (dépend de l'appel) | Hérite de `this` du contexte parent |
 | Constructeur | Peut servir de constructeur avec `new` | **Pas** de `new` possible |
@@ -102,7 +102,7 @@ Dans ce projet, les **arrow functions** sont privilégiées pour les fonctions s
 class Compteur {
   private valeur: number = 0;
 
-  // ✅ Fonction classique : `this` est lié à l'appel
+  // Fonction classique : `this` est lié à l'appel
   incrementer(): void {
     this.valeur++;
     // Dans un callback, `this` est perdu sans arrow function
@@ -111,7 +111,7 @@ class Compteur {
     }, 100);
   }
 
-  // ✅ Arrow function : `this` est hérité du contexte
+  // Arrow function : `this` est hérité du contexte
   incrementer2(): void {
     this.valeur++;
     setTimeout(() => {
@@ -155,7 +155,7 @@ Chaque workspace a son propre `tsconfig.json` qui configure la compilation TypeS
 ```
 
 | Option | Rôle |
-|--------|------|
+| -------- | ------ |
 | `target` | Version de JavaScript cible |
 | `module` | Système de modules (ES modules ici) |
 | `strict` | Active tous les contrôles de type stricts |
@@ -186,8 +186,7 @@ Déclarez les variables suivantes avec les types TypeScript appropriés :
 4. `hobbies` : un tableau de chaînes
 5. `adresse` : peut être un objet `{ rue: string, ville: string }` ou `null`
 
-<details>
-<summary>🔽 Voir la solution</summary>
+:::details 🔽 Voir la solution
 
 ```typescript
 let prenom: string = "Alice";
@@ -198,11 +197,12 @@ let adresse: { rue: string; ville: string } | null = null;
 ```
 
 **Explications :**
+
 - `string`, `number`, `boolean` sont les types primitifs de base
 - `string[]` déclare un tableau de chaînes (équivalent : `Array<string>`)
 - `| null` est un **type union** : la variable peut être soit l'objet décrit, soit `null`
 
-</details>
+:::
 
 ---
 
@@ -218,8 +218,7 @@ Créez une interface `Facture` avec les champs suivants :
 
 Puis déclarez une variable `maFacture` de type `Facture` avec uniquement les champs obligatoires.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+:::details 🔽 Voir la solution
 
 ```typescript
 interface Facture {
@@ -240,11 +239,12 @@ const maFacture: Facture = {
 ```
 
 **Explications :**
+
 - Le `?` après `payee` indique que ce champ est **optionnel** : il peut être absent ou avoir la valeur `undefined`
 - TypeScript vérifie que tous les champs **obligatoires** sont présents lors de l'affectation
 - Si on omettait `total`, le compilateur signalerait une erreur
 
-</details>
+:::
 
 ---
 
@@ -254,8 +254,7 @@ Dans ce projet, un utilisateur peut avoir le rôle `"ADMIN"`, `"EDITOR"` ou `"VI
 
 Puis écrivez une fonction `peutModifier(role: Role)` qui retourne `true` si le rôle est `"ADMIN"` ou `"EDITOR"`.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+:::details 🔽 Voir la solution
 
 ```typescript
 type Role = "ADMIN" | "EDITOR" | "VIEWER";
@@ -271,11 +270,12 @@ peutModifier("HACKER");  // ❌ Erreur de compilation !
 ```
 
 **Explications :**
+
 - `"ADMIN" | "EDITOR" | "VIEWER"` est un **type union littéral** : seules ces 3 chaînes sont autorisées
 - Si on passe `"HACKER"`, TypeScript refuse à la compilation — c'est ça la puissance du typage statique
 - Dans ce projet, ce type est défini dans `common/src/schemas/role.schema.ts` via Zod
 
-</details>
+:::
 
 ---
 
@@ -285,8 +285,7 @@ Créez une interface `EntityMetadata` contenant `id: number`, `createdAt: string
 
 Puis créez une interface `Prestation` qui **étend** `EntityMetadata` et ajoute `nom: string` et `tarif: number`.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```typescript
 interface EntityMetadata {
@@ -310,11 +309,12 @@ const p: Prestation = {
 ```
 
 **Explications :**
+
 - `extends` permet l'**héritage d'interface** : `Prestation` hérite de tous les champs de `EntityMetadata`
 - Dans ce projet, `EntityMetadata` est défini dans `frontend/src/types/models.ts` et partagé par toutes les entités
 - Cela évite de répéter `id`, `createdAt`, `updatedAt` dans chaque interface
 
-</details>
+:::
 
 ---
 
@@ -326,11 +326,11 @@ Créez une interface générique `ApiResponse<T>` avec deux propriétés :
 - `data: T` (le type est paramétrique)
 
 Puis utilisez-la pour typer :
+
 1. Une réponse contenant un tableau de `Facture` (de l'exercice 2)
 2. Une réponse contenant un simple `string`
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```typescript
 interface ApiResponse<T> {
@@ -357,12 +357,13 @@ const reponse2: ApiResponse<string> = {
 ```
 
 **Explications :**
+
 - `<T>` est un **paramètre de type** : on le remplace par le type concret à l'utilisation
 - `ApiResponse<Facture[]>` → `data` est typé `Facture[]`
 - `ApiResponse<string>` → `data` est typé `string`
 - Dans ce projet, le pattern équivalent est `PaginatedResponse<T>` dans `common/src/schemas/pagination.schema.ts`
 
-</details>
+:::
 
 ---
 
@@ -370,8 +371,7 @@ const reponse2: ApiResponse<string> = {
 
 On reçoit des données JSON brutes. Déclarez une variable `raw` de type `unknown`, puis écrivez une fonction `extraireNom(raw: unknown)` qui retourne le `nom` si `raw` est un objet avec une propriété `nom` de type `string`, sinon retourne `"Inconnu"`.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```typescript
 function extraireNom(raw: unknown): string {
@@ -393,12 +393,13 @@ extraireNom("bonjour");          // "Inconnu"
 ```
 
 **Explications :**
+
 - `unknown` est le contraire de `any` : avec `any`, TypeScript ferme les yeux. Avec `unknown`, il faut **prouver** le type avant d'utiliser la valeur
 - C'est plus sûr : on ne peut pas faire `raw.nom` directement, il faut d'abord vérifier la structure
 - `as { nom: string }` est un **cast** (transformation de type) — on dit au compilateur "je garantis que c'est ce type"
 - Dans ce projet, on voit `unknown` dans les handlers d'erreur : `catch (err: unknown)`
 
-</details>
+:::
 
 ---
 
@@ -422,17 +423,19 @@ const salut = objet.direBonjour();
 salut(); // Qu'affiche cette ligne ?
 ```
 
-<details>
-<summary>🔽 Voir la réponse</summary>
+::: details 🔽 Voir la solution
+
+Contenu de la solution ici.
 
 **Affiche : `Bonjour, je suis Alice`**
 
 **Pourquoi ?**
+
 - `direBonjour` est une **fonction classique**, donc `this.direBonjour()` lie `this` à `objet`
 - À l'intérieur, on retourne une **arrow function**. Celle-ci hérite `this` du contexte de `direBonjour` — qui est `objet`
 - Donc `this.prenom` résolve bien à `"Alice"`
 
-</details>
+:::
 
 ---
 
@@ -445,7 +448,7 @@ const objet = {
   prenom: "Alice",
   direBonjour: () => {
     return () => {
-      console.log(`Bonjour, je suis ${this.prenom}`);
+      console.log(`Bonjour, je suis ${this?.prenom}`);
     };
   },
 };
@@ -454,18 +457,18 @@ const salut = objet.direBonjour();
 salut(); // Qu'affiche cette ligne ?
 ```
 
-<details>
-<summary>🔽 Voir la réponse</summary>
+::: details 🔽 Voir la solution
 
-**Affiche : `Bonjour, je est undefined`** (ou une erreur, selon l'environnement)
+**Affiche : `Bonjour, je suis undefined`** (ou une erreur, selon l'environnement)
 
 **Pourquoi ?**
+
 - `direBonjour` est maintenant une **arrow function**, donc elle n'a **pas son propre `this`** — elle hérite de `this` au niveau du module/fichier
 - Dans un module ES, `this` au niveau supérieur est `undefined` (en strict mode)
 - Même le deuxième `()` est une arrow function, donc il hérite aussi de ce `this` undefined
 - Résultat : `this.prenom` est `undefined`
 
-</details>
+:::
 
 ---
 

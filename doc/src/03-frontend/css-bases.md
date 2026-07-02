@@ -86,7 +86,7 @@ p {
 
 Chaque élément HTML est une **boîte** composée de 4 couches :
 
-```
+```bash
 ┌─────────────────────────────────┐  ← border
 │  ┌───────────────────────────┐  │
 │  │  ┌─────────────────────┐  │  │  ← padding
@@ -397,8 +397,7 @@ Les éléments se placent automatiquement de gauche à droite, de haut en bas :
 
 Créez un conteneur qui centre son contenu horizontalement et verticalement.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```css
 .container {
@@ -410,12 +409,13 @@ Créez un conteneur qui centre son contenu horizontalement et verticalement.
 ```
 
 **Explications :**
+
 - `display: flex` active Flexbox
 - `justify-content: center` centre sur l'axe principal (horizontal)
 - `align-items: center` centre sur l'axe croisé (vertical)
 - `height: 100vh` donne au conteneur la hauteur totale de l'écran
 
-</details>
+:::
 
 ---
 
@@ -423,8 +423,7 @@ Créez un conteneur qui centre son contenu horizontalement et verticalement.
 
 Créez une barre de navigation avec un logo à gauche et des liens à droite, alignés verticalement au centre.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```css
 .navbar {
@@ -456,12 +455,13 @@ Créez une barre de navigation avec un logo à gauche et des liens à droite, al
 ```
 
 **Explications :**
+
 - `justify-content: space-between` pousse le logo à gauche et les liens à droite
 - `align-items: center` aligne tout verticalement au centre
 - `gap: 24px` espace les liens entre eux
 - Le `nav` utilise Flexbox, et `ul.nav-links` utilise aussi Flexbox pour ses enfants
 
-</details>
+:::
 
 ---
 
@@ -469,8 +469,7 @@ Créez une barre de navigation avec un logo à gauche et des liens à droite, al
 
 Créez une grille de cartes qui s'adapte automatiquement à la largeur de l'écran (minimum 280px par carte).
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```css
 .card-grid {
@@ -487,13 +486,14 @@ Créez une grille de cartes qui s'adapte automatiquement à la largeur de l'écr
 ```
 
 **Explications :**
+
 - `repeat(auto-fill, minmax(280px, 1fr))` est la formule magique :
   - `minmax(280px, 1fr)` : chaque colonne fait entre 280px et 1 fraction
   - `auto-fill` : Grid crée autant de colonnes que possible
 - Sur grand écran : 3-4 colonnes. Sur mobile : 1 colonne. **Sans media query.**
 - `gap: 16px` espace les cartes uniformément
 
-</details>
+:::
 
 ---
 
@@ -501,8 +501,7 @@ Créez une grille de cartes qui s'adapte automatiquement à la largeur de l'écr
 
 Créez un layout avec un header, une sidebar, un contenu principal et un footer en utilisant `grid-template-areas`.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```css
 .page {
@@ -532,13 +531,14 @@ Créez un layout avec un header, une sidebar, un contenu principal et un footer 
 ```
 
 **Explications :**
+
 - `grid-template-areas` définit un plan visuel de la page
 - `"header header"` = le header occupe les 2 colonnes
 - `"sidebar main"` = sidebar à gauche, contenu à droite
 - `1fr` sur `grid-template-rows` = le contenu prend tout l'espace restant
 - `height: 100vh` = la page occupe toute la hauteur de l'écran
 
-</details>
+:::
 
 ---
 
@@ -546,8 +546,7 @@ Créez un layout avec un header, une sidebar, un contenu principal et un footer 
 
 Créez une grille de 2 colonnes où chaque cellule contient des éléments centrés avec Flexbox.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```css
 .grid {
@@ -576,11 +575,12 @@ Créez une grille de 2 colonnes où chaque cellule contient des éléments centr
 ```
 
 **Explications :**
+
 - **Grid** gère la disposition globale (2 colonnes)
 - **Flexbox** gère l'alignement à l'intérieur de chaque cellule
 - C'est le pattern le plus courant : Grid pour le layout, Flexbox pour le contenu
 
-</details>
+:::
 
 ---
 
@@ -588,8 +588,7 @@ Créez une grille de 2 colonnes où chaque cellule contient des éléments centr
 
 Créez un formulaire en 2 colonnes où certains champs prennent toute la largeur.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```css
 .form-grid {
@@ -621,12 +620,13 @@ Créez un formulaire en 2 colonnes où certains champs prennent toute la largeur
 ```
 
 **Explications :**
+
 - `grid-template-columns: 1fr 1fr` = 2 colonnes égales
 - `grid-column: 1 / -1` = le champ occupe de la colonne 1 à la dernière colonne
 - Chaque `label` utilise Flexbox en colonne pour empiler le texte et l'input
 - Mélange parfait de Grid (layout du formulaire) et Flexbox (layout des champs)
 
-</details>
+:::
 
 ---
 

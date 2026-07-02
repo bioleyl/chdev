@@ -55,7 +55,7 @@ const double = computed(() => compteur.value * 2);
 
 Une **view** est une page complète, associée à une route. C'est le point d'entrée d'une fonctionnalité.
 
-```
+```bash
 views/
 ├── InvoicesView.vue       # Page "Factures"
 ├── PrestationsView.vue    # Page "Prestations"
@@ -69,7 +69,7 @@ Une view orchestre les composants et gère l'état de la page (dialogues, notifi
 
 Les **composants métier** sont spécifiques au domaine de l'application :
 
-```
+```bash
 components/
 ├── InvoiceForm.vue        # Formulaire de facture
 ├── InvoiceList.vue        # Liste de factures
@@ -78,6 +78,7 @@ components/
 ```
 
 > **Pourquoi séparer views et components ?**
+>
 > - Une **view** gère la page (états, dialogues, appels API de haut niveau)
 > - Un **component** est réutilisable et focalisé sur une tâche (un formulaire, un tableau)
 > - On peut réutiliser un component dans plusieurs views
@@ -86,7 +87,7 @@ components/
 
 Les **composants communs** sont des composants réutilisables partagés entre plusieurs vues :
 
-```
+```bash
 components/common/
 ├── GenericForm.vue        # Formulaire générique avec validation Zod
 ├── PaginatedTable.vue     # Tableau avec pagination/tri/recherche
@@ -129,12 +130,14 @@ export class ClientService {
 ```
 
 **`ApiService`** (dans `api.service.ts`) est le client HTTP générique qui gère :
+
 - L'URL de base (`VITE_API_URL`)
 - L'ajout automatique du token JWT
 - La gestion des erreurs 401 (déconnexion automatique)
 - Les méthodes HTTP (`get`, `post`, `put`, `delete`, `paginate`, `getBlob`)
 
 > **Pourquoi des services ?**
+>
 > - **Séparation** : Les composants ne font pas de `fetch()` directement
 > - **Centralisation** : Si l'URL de l'API change, on modifie un seul endroit
 > - **Typage** : Chaque méthode retourne un type TypeScript précis
@@ -153,6 +156,7 @@ const routes = [
 ```
 
 Le **guard** (`beforeEach`) vérifie avant chaque navigation :
+
 1. Les routes publiques (`/login`) — redirige vers `/invoices` si déjà connecté
 2. L'authentification — redirige vers `/login` si non authentifié
 
@@ -190,7 +194,7 @@ export function useLoading() {
 
 ## Résumé de l'architecture
 
-```
+```bash
 Router (navigation)
   └── View (page)
         ├── Component métier (formulaire, tableau)

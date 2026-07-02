@@ -5,13 +5,7 @@ export default defineConfig({
   title: 'CHDev — Documentation',
   description: 'Documentation et guide de formation pour le projet CHDev',
   lastUpdated: true,
-  head: [
-    [
-      'style',
-      {},
-      `:root{--vp-c-brand-1:#ef4444;--vp-c-brand-2:#dc2626;--vp-c-brand-3:#b91c1c;--vp-c-brand-soft:rgba(239,68,68,.16)}`,
-    ],
-  ],
+  head: [],
   vite: {
     server: {
       port: 2500,
@@ -30,6 +24,7 @@ export default defineConfig({
           { text: 'Git — Contrôle de version', link: '/01-introduction/git' },
           { text: 'Node.js et npm', link: '/01-introduction/node-js' },
           { text: 'TypeScript', link: '/01-introduction/typescript' },
+          { text: 'TypeScript avancé', link: '/01-introduction/typescript-utility' },
           { text: 'Linting et Formatting', link: '/01-introduction/linting-formatting' },
           { text: 'Zod — Validation de schémas', link: '/01-introduction/zod' },
         ],

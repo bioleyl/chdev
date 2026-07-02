@@ -26,14 +26,13 @@ Chaque middleware appelle `next()` pour passer au suivant, ou renvoie une répon
 
 Vérifie que la requête contient un **jeton JWT valide** dans l'en-tête `Authorization`.
 
-```typescript
-// Ce que le middleware fait :
-// 1. Lit req.headers.authorization
-// 2. Attend "Bearer <token>"
-// 3. Vérifie le token avec jwt.verify()
-// 4. Si valide → ajoute req.user (le payload décodé) et appelle next()
-// 5. Si invalide → renvoie 401
-```
+### Ce que le middleware fait :
+
+1. Lit `req.headers.authorization`
+2. Attend `"Bearer <token>"`
+3. Vérifie le token avec `jwt.verify()`
+4. Si valide → ajoute `req.user` (le payload décodé) et appelle `next()`
+5. Si invalide → renvoie `401`
 
 ### Comment l'utiliser
 
@@ -43,9 +42,7 @@ router.get('/', authMiddleware, controller.getAll);
 
 ### Comment le client envoie le token
 
-```
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...
-```
+`Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...`
 
 Dans ce projet, le frontend gère cela automatiquement via `api.service.ts` :
 
@@ -83,7 +80,7 @@ router.get('/', authMiddleware, requireRole('ADMIN', 'EDITOR', 'VIEWER'), contro
 
 **Fichier** : `backend/src/middlewares/validate.middleware.ts`
 
-Valide les données entrantes (body, params, query) en utilisant les schémas **Zod** du package `common/`.
+Valide les données entrantes (`body`, `params`, `query`) en utilisant les schémas **Zod** du package `common/`.
 
 ```typescript
 router.post(
@@ -116,12 +113,11 @@ router.post(
 
 Grâce à `validateMiddleware`, le controller reçoit un `TypedRequest` au lieu d'un `Request` classique :
 
-```typescript
-// Au lieu de :
-// req.body → unknown (il faut caster)
+Au lieu de : `req.body` de type `unknown` (qu'il faudra alors *caster*)
 
-// On a :
-// req.body → CreateClientInput (typé automatiquement par Zod)
+On a : `req.body` de type `CreateClientInput` (typé automatiquement par Zod)
+
+```typescript
 async create({ body }: TypedRequest<CreateClientInput>, res: Response) {
   // body.name est connu comme string
   const saved = await exampleRepository.create(body);
@@ -147,7 +143,7 @@ router.get(
 
 | Paramètre | Description | Défaut |
 |-----------|-------------|--------|
-| `page` | Numéro de page (base 1) | 1 |
+| `page` | Numéro de page affichée (base 1) | 1 |
 | `itemsPerPage` | Nombre d'items par page | 10 |
 | `search` | Texte de recherche | — |
 | `sortBy` | Champ de tri | `id` |
@@ -157,12 +153,12 @@ router.get(
 
 Le middleware convertit les paramètres Vuetify en paramètres TypeORM :
 
-```
-page=2, itemsPerPage=10  →  skip=10, take=10
-sortBy=name, sortDesc=true  →  order: { name: 'DESC' }
-```
+| Paramètre Vuetify | Paramètre TypeORM |
+| ------------ | ---------- |
+|`page=2, itemsPerPage=10`|`skip=10, take=10`|
+|`sortBy=name, sortDesc=true` | `order: { name: 'DESC' }` |
 
-Le controller reçoit un `PaginatedRequest` avec `query` transformé :
+Le `controller` reçoit un `PaginatedRequest` avec `query` transformé :
 
 ```typescript
 async getAllPaginated({ query }: PaginatedRequest<null, null>, res: Response) {
@@ -177,5 +173,5 @@ async getAllPaginated({ query }: PaginatedRequest<null, null>, res: Response) {
 |------------|------|-----------------|--------------------------|
 | `authMiddleware` | Vérifie le JWT | `requireRole()` | 401 |
 | `requireRole(...)` | Vérifie le rôle | — | 403 |
-| `validateMiddleware` | Valide body/params/query | Controller | 422 |
+| `validateMiddleware` | Valide `body`/`params`/`query` | Controller | 422 |
 | `paginationMiddleware` | Valide + transforme pagination | Controller | 422 |

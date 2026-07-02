@@ -2,7 +2,7 @@
 
 Ce guide vous montre comment ajouter une nouvelle resource (une nouvelle "table") dans le backend, en suivant l'architecture du projet.
 
-Nous allons créer une resource **"Categorie"** avec les champs : `nom` (string obligatoire) et `description` (string optionnel).
+Nous allons créer une ressource **"Categorie"** avec les champs : `nom` (de type: `string` et obligatoire) et `description` (de type `string` et optionnel).
 
 ---
 
@@ -10,7 +10,7 @@ Nous allons créer une resource **"Categorie"** avec les champs : `nom` (string 
 
 **Fichier** : `backend/src/entities/categorie.entity.ts`
 
-L'entity définit la structure de la table en base de données :
+L'`entity` définit la structure de la table en base de données :
 
 ```typescript
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
@@ -44,7 +44,6 @@ Une migration crée ou modifie les tables en base. TypeORM génère automatiquem
 
 ```bash
 npm --workspace backend run db:migrate
-```
 ```
 
 Puis exécutez la migration :
@@ -90,7 +89,7 @@ export * from './schemas/categorie.schema.js';
 
 **Fichier** : `backend/src/repositories/categorie.repository.ts`
 
-Le repository gère l'accès aux données :
+Le `repository` gère l'accès aux données :
 
 ```typescript
 import { AppDataSource } from '../db/connection.js';
@@ -138,7 +137,7 @@ export class CategorieRepository extends BaseRepository {
 
 **Fichier** : `backend/src/controllers/categorie.controller.ts`
 
-Le controller gère la logique HTTP :
+Le `controller` gère la logique HTTP :
 
 ```typescript
 import { withTransaction } from '../helpers/with-transaction.helper.js';
@@ -215,7 +214,7 @@ export const categorieController = new CategorieController();
 
 **Fichier** : `backend/src/routes/categories.routes.ts`
 
-Les routes définissent les chemins HTTP et enchaînent les middlewares :
+Les routes définissent les chemins HTTP et enchaînent les `middlewares` :
 
 ```typescript
 import { createCategorieSchema, idParamSchema, updateCategorieSchema } from '@chdev/common';
@@ -271,7 +270,7 @@ export { router as categoriesRouter };
 
 **Fichier** : `backend/src/routes/index.ts`
 
-Ajoutez votre router dans le fichier d'index :
+Ajoutez votre `router` dans le fichier d'index :
 
 ```typescript
 import { Router } from 'express';
@@ -313,10 +312,16 @@ Votre API expose maintenant ces endpoints :
 
 Quand vous ajoutez une nouvelle resource, vérifiez que vous avez créé/modifié :
 
-- [ ] Entity (`backend/src/entities/`)
-- [ ] Migration (`backend/src/migrations/`)
-- [ ] Schéma Zod (`common/src/schemas/`) + export dans `common/src/index.ts`
-- [ ] Repository (`backend/src/repositories/`)
-- [ ] Controller (`backend/src/controllers/`)
-- [ ] Routes (`backend/src/routes/`)
-- [ ] Enregistrement dans `backend/src/routes/index.ts`
+☐ Entity (`backend/src/entities/`)
+
+☐ Migration (`backend/src/migrations/`)
+
+☐ Schéma Zod (`common/src/schemas/`) + export dans `common/src/index.ts`
+
+☐ Repository (`backend/src/repositories/`)
+
+☐ Controller (`backend/src/controllers/`)
+
+☐ Routes (`backend/src/routes/`)
+
+☐ Enregistrement dans `backend/src/routes/index.ts`

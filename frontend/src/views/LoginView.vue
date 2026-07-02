@@ -44,6 +44,7 @@
   import LoginForm from '@/components/auth/LoginForm.vue';
   import { useLoginForm } from '@/composables/useLoginForm';
   import { AuthService } from '../services/auth.service';
+  import CounterComp from './CounterComp.vue';
   import type { LoginInput } from '@chdev/common';
 
   const router = useRouter();
