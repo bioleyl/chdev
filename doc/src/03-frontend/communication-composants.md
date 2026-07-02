@@ -12,7 +12,7 @@ Dans une application Vue, les composants sont rarement isolés. Un composant **p
 
 Vue impose un principe fondamental : les données circulent **du parent vers l'enfant**. L'enfant ne modifie **jamais** directement les données du parent.
 
-```
+```bash
 Parent (View)
   │
   │  Props (données ↓)
@@ -34,9 +34,9 @@ Ce schéma garantit que **le parent reste maître** de ses données. C'est ce qu
 
 Les **props** sont des paramètres que le parent passe à l'enfant. C'est le mécanisme principal de communication descendant.
 
-### Définir des props dans l'enfant
+### Définir des `props` dans l'enfant
 
-Dans un composant enfant, on déclare les props attendues avec `defineProps` :
+Dans un composant enfant, on déclare les `props` attendues avec `defineProps` :
 
 ```typescript
 // frontend/src/components/invoices/InvoiceForm.vue
@@ -65,9 +65,9 @@ console.log(props.initialData);
 </script>
 ```
 
-### Passer des props depuis le parent
+### Passer des `props` depuis le parent
 
-Le parent utilise les props comme des attributs sur la balise du composant enfant :
+Le parent utilise les `props` comme des attributs sur la balise du composant enfant :
 
 ```vue
 <!-- frontend/src/views/InvoicesView.vue -->
@@ -91,9 +91,9 @@ Le parent utilise les props comme des attributs sur la balise du composant enfan
 
 > 💡 **Conseil** : Passez presque toujours `:` pour les props. Les littéraux purs (chaînes simples sans variable) sont rares.
 
-### Types de props
+### Types de `props`
 
-Les props peuvent être de n'importe quel type TypeScript :
+Les `props` peuvent être de n'importe quel type TypeScript :
 
 ```typescript
 const props = defineProps<{
@@ -118,9 +118,9 @@ const props = defineProps<{
 }>();
 ```
 
-### Règle d'or — Ne jamais modifier une prop
+### Règle d'or — Ne jamais modifier une `prop`
 
-Un composant enfant **ne doit jamais modifier** une prop reçue du parent. Si vous avez besoin de modifier une valeur, utilisez une variable locale :
+  Un composant enfant **ne doit jamais modifier** une `prop` reçue du parent. Si vous avez besoin de modifier une valeur, utilisez une variable locale :
 
 ```typescript
 // ❌ Interdit — on ne modifie jamais une prop
@@ -131,13 +131,13 @@ const localCount = ref(props.count);
 localCount.value++;
 ```
 
-> **Analogie WinDev** : Une prop ≈ un paramètre passé à une procédure. Vous pouvez le lire, mais vous ne le modifiez pas — vous travaillez sur une copie locale.
+> **Analogie WinDev** : Une `prop` ≈ un paramètre passé à une procédure. Vous pouvez le lire, mais vous ne le modifiez pas — vous travaillez sur une copie locale.
 
 ---
 
-## Évents (Emits) — Remonter des informations du CHILD vers le parent
+## Évents (Emits) — Remonter des informations du de l'enfant (*child*) vers le parent
 
-Les **évents** (ou "émitters") sont le mécanisme par lequel l'enfant **notifie** le parent qu'une action s'est produite. L'enfant **émets** un événement, le parent **écoute** et agit.
+Les **évents** (ou "émitters") sont le mécanisme par lequel l'enfant **notifie** le parent qu'une action s'est produite. L'enfant **émet** un événement, le parent **écoute** et agit.
 
 ### Définir des évents dans l'enfant
 
@@ -191,50 +191,50 @@ const closeDialog = () => {
 };
 ```
 
-> **Analogie WinDev** : `@submit="onSubmit"` ≈ un gestionnaire d'événement WinDev. Quand l'enfant "appuie" sur un bouton (émets `submit`), la procédure `onSubmit` du parent s'exécute automatiquement.
+> **Analogie WinDev** : `@submit="onSubmit"` ≈ un gestionnaire d'événement WinDev. Quand l'enfant "appuie" sur un bouton (émet `submit`), la procédure `onSubmit` du parent s'exécute automatiquement.
 
 ### Schéma complet de communication
 
-```
+```bash
 ┌─────────────────────────────────────────────────────────────┐
-│  PARENT (InvoicesView.vue)                                    │
+│  PARENT (InvoicesView.vue)                                  │
 │                                                             │
-│  const modalOpen = ref(false);                               │
-│  const selectedInvoice = ref(null);                          │
+│  const modalOpen = ref(false);                              │
+│  const selectedInvoice = ref(null);                         │
 │                                                             │
-│  const handleModalSaved = (data) => {                        │
+│  const handleModalSaved = (data) => {                       │
 │    // Reçu de l'enfant via @saved                           │
-│    InvoiceService.create(data);                              │
-│  };                                                          │
+│    InvoiceService.create(data);                             │
+│  };                                                         │
 │                                                             │
-│  const handleCancel = () => {                                │
+│  const handleCancel = () => {                               │
 │    // Reçu de l'enfant via @cancel                          │
-│    modalOpen.value = false;                                  │
-│  };                                                          │
+│    modalOpen.value = false;                                 │
+│  };                                                         │
 │                                                             │
-│  ┌───────────────────────────────────────┐                 │
+│  ┌───────────────────────────────────────┐                  │
 │  │  <InvoiceModal                         │                 │
-│  │    v-model="modalOpen"                │  ← v-model      │
-│  │    :invoice="selectedInvoice"         │  ← Props (↓)    │
-│  │    :is-creating="isCreating"          │  ← Props (↓)    │
-│  │    :schema="schema"                   │  ← Props (↓)    │
-│  │    @cancel="handleCancel"             │  ← Évents (↑)   │
-│  │    @saved="handleModalSaved"          │  ← Évents (↑)   │
-│  │  />                                   │                 │
-│  └───────────────────────────────────────┘                 │
+│  │    v-model="modalOpen"                │  ← v-model       │
+│  │    :invoice="selectedInvoice"         │  ← Props (↓)     │
+│  │    :is-creating="isCreating"          │  ← Props (↓)     │
+│  │    :schema="schema"                   │  ← Props (↓)     │
+│  │    @cancel="handleCancel"             │  ← Évents (↑)    │
+│  │    @saved="handleModalSaved"          │  ← Évents (↑)    │
+│  │  />                                   │                  │
+│  └───────────────────────────────────────┘                  │
 └─────────────────────────────────────────────────────────────┘
 
 ┌──────────────────────────────────────┐
 │  ENFANT (InvoiceModal.vue)           │
 │                                      │
-│  defineProps<{                        │
+│  defineProps<{                       │
 │    modelValue: boolean;              │  ← Reçoit du parent
-│    invoice: CreateInvoiceInput | null;│  ← Reçoit du parent
+│    invoice: CreateInvoiceInput|null; │  ← Reçoit du parent
 │    isCreating: boolean;              │  ← Reçoit du parent
 │    schema: TSchema;                  │  ← Reçoit du parent
 │  }>();                               │
 │                                      │
-│  defineEmits<{                        │
+│  defineEmits<{                       │
 │    'update:modelValue': [boolean];   │  ← Envoie au parent
 │    cancel: [];                       │  ← Envoie au parent
 │    saved: [data: { ... }];           │  ← Envoie au parent
@@ -243,7 +243,7 @@ const closeDialog = () => {
 │  emit('saved', values);              │  ← Émet un événement
 │  emit('cancel');                     │  ← Émet un événement
 │                                      │
-│  template:                            │
+│  template:                           │
 │    <v-btn @click="emit('cancel')">   │  ← Clic → émet
 │  </template>                         │
 └──────────────────────────────────────┘
@@ -257,7 +257,7 @@ const closeDialog = () => {
 
 ### Le problème que résout v-model
 
-Sans v-model, chaque champ de formulaire demande beaucoup de code :
+Sans `v-model`, chaque champ de formulaire demande beaucoup de code :
 
 ```vue
 <!-- Sans v-model — verbeux -->
@@ -267,30 +267,29 @@ Sans v-model, chaque champ de formulaire demande beaucoup de code :
 />
 ```
 
-Avec v-model, c'est une seule ligne :
+Avec `v-model`, c'est une seule ligne :
 
 ```vue
 <!-- Avec v-model — concis -->
 <v-text-field v-model="nom.value" />
 ```
 
-### Comment fonctionne v-model en détail
+### Comment fonctionne `v-model` en détail
 
 `v-model="valeur"` est un **raccourci** pour :
 
 1. **Prop** `:modelValue="valeur"` — le parent passe la valeur à l'enfant
-2. **Événement** `@update:modelValue="(nouvelleValeur) => valeur = nouvelleValeur"` — l'enfant notifie le parent quand la valeur change
+2. **Événement** `@update:modelValue="(nouvelleValeur)"` => `valeur = nouvelleValeur` — l'enfant notifie le parent quand la valeur change
 
-```
-v-model="nom"
+`v-model="nom"`
 
-═→  :modelValue="nom"          (prop descendante)
-══ @update:modelValue="nom = $event"  (événement montante)
-```
+═→  `:modelValue="nom"`          (`prop` descendante)
+
+══ `@update:modelValue="nom"` = `$event`"  (événement montant)
 
 > **Analogie WinDev** : `v-model` ≈ lier un contrôle à une variable avec liaison automatique dans les deux sens. En WinDev, quand vous liez un champ à une variable, la modification dans le champ met à jour la variable et vice versa. Vue le fait aussi, mais avec une syntaxe explicite.
 
-### Implémentation de v-model dans un composant enfant
+### Implémentation de `v-model` dans un composant enfant
 
 Pour qu'un composant enfant supporte `v-model`, il doit :
 
@@ -321,7 +320,7 @@ const emit = defineEmits<{
 </template>
 ```
 
-### v-model multiple
+### `v-model` multiple
 
 Un composant peut accepter **plusieurs** `v-model` en spécifiant des `modifiers` :
 
@@ -363,13 +362,13 @@ const emit = defineEmits<{
 
 ---
 
-## defineModel — Simplifier v-model avec une seule ligne
+## `defineModel` — Simplifier `v-model` avec une seule ligne
 
-Vue 3.4 a introduit **`defineModel`**, un macro qui remplace la double déclaration `defineProps` + `defineEmits` pour créer un v-model. Au lieu d'écrire **8 lignes** (2 pour la prop, 2 pour l'évent, 2 pour lire, 2 pour émettre), on n'écrit que **1 ligne**.
+Vue 3.4 a introduit **`defineModel`**, un macro qui remplace la double déclaration `defineProps` + `defineEmits` pour créer un `v-model`. Au lieu d'écrire **8 lignes** (2 pour la `prop`, 2 pour l'`event`, 2 pour lire, 2 pour émettre), on n'écrit que **1 ligne**.
 
 > **Analogie WinDev** : `defineModel` ≈ une variable globale automatique entre le parent et l'enfant. En WinDev, on utilise souvent une variable globale pour que deux formulaires partagent la même donnée. `defineModel` fait la même chose, mais sans variable globale — c'est le framework qui gère la liaison automatiquement.
 
-### Le problème : le boilerplate de v-model
+### Le problème : le boilerplate de `v-model`
 
 Sans `defineModel`, créer un composant qui supporte `v-model` demande beaucoup de code :
 
@@ -386,17 +385,17 @@ const emit = defineEmits<{
   'update:modelValue': [value: string];
 }>();
 
-// 3. Dans le template, lier la prop
+// 3. Dans le <template>, lier la prop
 //    :value="props.modelValue"
 
-// 4. Dans le template, émettre à chaque changement
+// 4. Dans le <template>, émettre à chaque changement
 //    @input="emit('update:modelValue', $event.target.value)"
 </script>
 ```
 
 C'est **répétitif** : on déclare une prop `modelValue` et un événement `update:modelValue` qui sont **toujours liés**. Vue 3.4 a créé `defineModel` pour automatiser ce pattern.
 
-### La solution : defineModel
+### La solution : `defineModel`
 
 `defineModel()` crée automatiquement la prop `modelValue` ET l'événement `update:modelValue` en une seule ligne :
 
@@ -425,31 +424,28 @@ function onUpdate(value: string) {
 
 `defineModel()` retourne un **ref réactif**. Le lire donne la valeur du parent, l'écrire émet automatiquement `update:modelValue` :
 
-```
-defineModel<string>()
+`defineModel<string>()`
 
-═→  Prop interne  :  modelValue  (reçu du parent)
-═→  Event interne :  update:modelValue  (émis au parent)
+═→  Prop interne  :  `modelValue`  (reçu du parent)
 
-modele.value       →  lit la valeur du parent
-modele.value = x   →  émet update:modelValue avec x
-```
+═→  Event interne :  `update:modelValue`  (émis au parent)
+
+`modele.value`       →  lit la valeur du parent
+`modele.value` = x   →  émet `update:modelValue` avec x
 
 ```vue
 <script setup lang="ts">
 // Le ref réactif est lié automatiquement au parent
 const modele = defineModel<string>();
-
-// Dans le template :
-//   <input :value="modele.value" @input="modele.value = $event.target.value" />
-//
+// Dans le <template> :
+<input :value="modele.value" @input="modele.value = $event.target.value" />
 // On peut même simplifier avec v-model directement sur l'input !
 </script>
 ```
 
-> **Règle importante** : `modele.value` est **réactif**. Le lire dans le template ou le script donne la valeur courante du parent. L'écrire émet `update:modelValue` — le parent se met à jour automatiquement.
+> **Règle importante** : `modele.value` est **réactif**. Le lire dans le `template` ou le `script` donne la valeur courante du parent. L'écrire émet `update:modelValue` — le parent se met à jour automatiquement.
 
-### defineModel avec type et valeur par défaut
+### `defineModel` avec type et valeur par défaut
 
 On peut passer un **type** et une **valeur par défaut** en paramètres :
 
@@ -466,7 +462,7 @@ const modele = defineModel<{ nom: string; email: string }>();
 
 > **Note** : Si vous fournissez un `default`, le parent **n'est pas obligé** de passer de valeur. Sans `default`, le parent **doit** utiliser `v-model`.
 
-### defineModel avec des options avancées
+### `defineModel` avec des options avancées
 
 `defineModel` accepte un objet d'options pour affiner le comportement :
 
@@ -489,9 +485,9 @@ const modele = defineModel<string>({
 | `get` | Fonction appelée **avant** de lire la valeur (transforme la sortie) |
 | `set` | Fonction appelée **avant** d'écrire (transforme l'entrée) |
 
-> 💡 **Conseil** : Les options `get` et `set` sont parfaites pour les transformations de données. Par exemple, un champ email qui lowercase automatiquement, ou un champ prix qui convertit "10,50" en `10.50`.
+> 💡 **Conseil** : Les options `get` et `set` sont parfaites pour les transformations de données. Par exemple, un champ email qui transforme en minuscules (lowercase) automatiquement, ou un champ prix qui convertit "10,50" en `10.50` (transforme un nombre dans une chaîne en nombre).
 
-### defineModel avec modifier
+### `defineModel` avec modifier
 
 Comme `v-model`, `defineModel` supporte les **modifiers** :
 
@@ -510,7 +506,7 @@ const modele = defineModel<string>({
 </script>
 ```
 
-### defineModel multiple
+### `defineModel` multiple
 
 Plusieurs `v-model` sur le même composant avec des noms :
 
@@ -530,7 +526,7 @@ const filters = defineModel<FiltersType>({ path: 'filters' });
 </script>
 ```
 
-### defineModel dans un vrai composant
+### `defineModel` dans un vrai composant
 
 Voici un exemple complet — le même composant, avant et après `defineModel` :
 
@@ -573,9 +569,9 @@ defineProps<{ label: string }>();
 </template>
 ```
 
-> **Différence** : Avec `defineModel`, le `<script>` passe de **8 lignes** à **2 lignes**. Le template passe de `:value` + `@input` à un simple `v-model`. Le résultat est identique.
+> **Différence** : Avec `defineModel`, le `<script>` passe de **8 lignes** à **2 lignes**. Le `<template>` passe de `:value` + `@input` à un simple `v-model`. Le résultat est identique.
 
-### defineModel vs v-model manuel — Comparaison
+### `defineModel` vs `v-model` manuel — Comparaison
 
 | Aspect | Manuel (props + emits) | defineModel |
 |--------|----------------------|-------------|
@@ -588,16 +584,16 @@ defineProps<{ label: string }>();
 | **v-model sur input** | `:value` + `@input` | `v-model` directement |
 | **Compatible Vue 3.0-3.3** | ✅ | ❌ (besoin de 3.4+) |
 
-> 💡 **Conseil** : Dans ce projet CHDev, vous pouvez utiliser `defineModel` partout où vous auriez écrit un v-model manuel. C'est plus concis et moins sujet aux erreurs de frappe.
+> 💡 **Conseil** : Dans ce projet CHDev, vous pouvez utiliser `defineModel` partout où vous auriez écrit un `v-model` manuel. C'est plus concis et moins sujet aux erreurs de frappe.
 
 ### Quand utiliser l'un ou l'autre ?
 
 | Situation | Recommandation |
 |-----------|----------------|
-| Vue 3.4+ et v-model simple | **`defineModel`** — plus concis |
-| Vue 3.4+ et v-model avec transformation | **`defineModel`** avec `get`/`set` |
-| Prop non liée à un v-model | `defineProps` seul |
-| Événement qui n'est pas un v-model | `defineEmits` seul |
+| Vue 3.4+ et `v-model` simple | **`defineModel`** — plus concis |
+| Vue 3.4+ et `v-model` avec transformation | **`defineModel`** avec `get`/`set` |
+| Prop non liée à un `v-model` | `defineProps` seul |
+| Événement qui n'est pas un `v-model` | `defineEmits` seul |
 | Projet compatible Vue 3.0-3.3 | `defineProps` + `defineEmits` manuel |
 
 ---
@@ -740,24 +736,28 @@ const emit = defineEmits<{
 
 ### Flux complet d'une soumission
 
-```
 1. L'utilisateur clique "Enregistrer" dans GenericForm (enfant)
-       ↓
-2. Le formulaire est validé par useZodForm (Zod directement)
-       ↓
-3. emit('submit', result.data) envoie les données au parent
-       ↓
-4. InvoicesView (parent) reçoit via @saved="handleModalSaved"
-       ↓
-5. Le parent décide quoi faire : create() ou update()
-       ↓
-6. Le parent appelle emit('cancel') pour fermer le dialogue
-       ↓
-7. InvoiceModal (enfant) reçoit via @cancel="handleCancel"
-       ↓
-8. Le parent ferme le dialogue
-```
 
+                          ↓
+2. Le formulaire est validé par useZodForm (Zod directement)
+
+                          ↓
+3. `emit('submit', result.data)` envoie les données au parent
+
+                          ↓
+4. InvoicesView (parent) reçoit via `@saved="handleModalSaved"`
+
+                          ↓
+5. Le parent décide quoi faire : `create()` ou `update()`
+
+                          ↓
+6. Le parent appelle `emit('cancel')` pour fermer la boîte de dialogue
+
+                          ↓
+7. InvoiceModal (enfant) reçoit via `@cancel="handleCancel"`
+
+                          ↓
+8.  Le parent ferme la boîte de dialogue
 ---
 
 ## Exercices pratiques

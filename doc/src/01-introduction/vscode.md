@@ -109,7 +109,7 @@ npm run lint
 
 Le **panneau latéral gauche** (l'Explorateur) affiche la structure du projet :
 
-```
+```bash
 chdev/
 ├── common/          ← Schémas de validation Zod, types partagés
 ├── backend/         ← API Express
@@ -149,7 +149,7 @@ chdev/
 
 Le projet se lance avec la commande `npm run dev`, qui démarre **trois serveurs en parallèle** :
 
-```
+```bash
 npm run dev
 ├── backend  → http://localhost:3000/api
 ├── frontend → http://localhost:5173
@@ -243,14 +243,13 @@ Ces exercices vous permettent de vous familiariser avec VS Code dans le contexte
 3. Naviguez dans l'arborescence et trouvez le fichier `backend/src/index.ts`
 4. Ouvrez-le et utilisez `Ctrl+P` pour ouvrir rapidement `frontend/src/App.vue`
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 - **Étape 2** : `Ctrl+K Ctrl+O` (ou `Fichier > Ouvrir un dossier`)
 - **Étape 3** : Utilisez la barre de recherche de fichiers (`Ctrl+P`) et tapez `backend/src/index` — VS Code filtre les fichiers en temps réel
 - **Étape 4** : Tapez `frontend/src/App.vue` dans `Ctrl+P` — vous devriez voir le fichier apparaître
 
-</details>
+:::
 
 ---
 
@@ -261,10 +260,10 @@ Ces exercices vous permettent de vous familiariser avec VS Code dans le contexte
 3. Appuyez sur `Ctrl+S` pour sauvegarder
 4. Observez ce qui se passe
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
-À la sauvegarde (`Ctrl+S`), **Biome** format automatiquement le fichier :
+À la sauvegarde (`Ctrl+S`), **Biome** formate automatiquement le fichier :
+
 - Les imports sont triés alphabétiquement
 - Le code est indenté correctement (2 espaces)
 - Les guillemets sont uniformisés
@@ -272,7 +271,7 @@ Ces exercices vous permettent de vous familiariser avec VS Code dans le contexte
 
 C'est la configuration `editor.formatOnSave` qui active ce comportement.
 
-</details>
+:::
 
 ---
 
@@ -282,13 +281,12 @@ C'est la configuration `editor.formatOnSave` qui active ce comportement.
 2. Observez le nombre de résultats — dans quelles parties du projet apparaît ce mot ?
 3. Essayez de trouver où est définie l'interface `PrestationResponse`
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 - Le mot `Prestation` apparaît dans le **backend** (entité, contrôleur, routes) et dans le **frontend** (composants, types)
 - Pour trouver l'interface, utilisez `Ctrl+Shift+O` (recherche de symboles) et tapez `PrestationResponse` — cela filtre uniquement les déclarations de types et fonctions
 
-</details>
+:::
 
 ---
 
@@ -299,17 +297,17 @@ C'est la configuration `editor.formatOnSave` qui active ce comportement.
 3. Observez les logs dans le terminal — le backend et le frontend démarrent-ils ?
 4. Ouvrez votre navigateur et allez sur `http://localhost:5173`
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 La commande `npm run dev` lance les deux serveurs en parallèle :
+
 - **Backend** : Affiche `Serveur Express démarré sur http://localhost:3000/api`
 - **Frontend** : Affiche `VITE v... ready in ... ms` et indique l'URL (souvent `http://localhost:5173`)
 - Dans le navigateur, vous devriez voir l'interface CHDev
 
 > 💡 **Astuce** : Si un des serveurs ne démarre pas, vérifiez les messages d'erreur dans le terminal — ils indiquent généralement le problème (port déjà utilisé, dépendance manquante, etc.)
 
-</details>
+:::
 
 ---
 

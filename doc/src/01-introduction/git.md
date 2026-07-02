@@ -292,16 +292,16 @@ git --version
 
 Vérifiez que la commande retourne un numéro de version (ex: `git version 2.43.0`).
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 Si la commande fonctionne, Git est installé. Si vous obtenez une erreur, installez Git depuis [git-scm.com](https://git-scm.com/).
 
 **Explications :**
+
 - `git --version` est la commande la plus simple pour vérifier que Git est accessible depuis votre terminal.
 - La version exacte n'a pas d'importance tant qu'elle est récente (2.x ou supérieur).
 
-</details>
+:::
 
 ---
 
@@ -320,8 +320,7 @@ Vérifiez la configuration :
 git config --global --list
 ```
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```bash
 # Configuration
@@ -336,11 +335,12 @@ git config --global --list
 ```
 
 **Explications :**
+
 - Cette configuration est utilisée pour signer chaque commit.
 - L'email n'a pas besoin d'être lié à un compte, mais c'est recommandé si vous utilisez GitHub/GitLab.
 - L'option `--global` écrit dans `~/.gitconfig` (votre configuration personnelle).
 
-</details>
+:::
 
 ---
 
@@ -353,8 +353,7 @@ git status
 git log --oneline
 ```
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```bash
 # Voir l'état actuel
@@ -367,11 +366,12 @@ git log --oneline
 ```
 
 **Explications :**
+
 - `git status` est la commande la plus utilisée — elle vous dit où vous en êtes.
 - `git log --oneline` donne une vue rapide de l'historique sans surcharge.
 - Dans le projet CHDev, vous devriez voir les commits liés à la mise en place du backend et du frontend.
 
-</details>
+:::
 
 ---
 
@@ -397,8 +397,7 @@ Puis revenez sur la branche principale :
 git checkout main
 ```
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```bash
 # 1. Créer la branche
@@ -426,12 +425,12 @@ git checkout main
 ```
 
 **Explications :**
+
 - `git checkout -b` crée la branche ET y bascule en une seule commande.
 - La modification existe uniquement sur la branche `docs/test-git-doc`.
 - Quand on revient sur `main`, le fichier est tel qu'il était avant la modification.
 - C'est la puissance des branches : travailler sans affecter la version stable.
-
-</details>
+:::
 
 ---
 
@@ -443,8 +442,7 @@ Supprimez la branche de test créée à l'exercice précédent :
 git branch -d docs/test-git-doc
 ```
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```bash
 # Supprimer la branche de test
@@ -456,12 +454,13 @@ git branch
 ```
 
 **Explications :**
+
 - `git branch -d` supprime une branche locale.
 - L'option `-d` (delete) refuse de supprimer si la branche n'a pas été fusionnée.
 - Pour forcer la suppression : `git branch -D` (majuscule).
 - Dans un vrai projet, on ne supprime pas les branches avant qu'elles ne soient fusionnées via une Pull Request.
 
-</details>
+:::
 
 ---
 

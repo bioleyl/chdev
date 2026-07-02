@@ -226,7 +226,7 @@ Une fois l'application lancée et connectée, voici votre parcours recommandé :
 ## ❓ Dépannage rapide
 
 | Problème | Solution |
-|----------|----------|
+| ---------- | ---------- |
 | `node_modules` manquants après un clone | Relancez `npm install` |
 | Le backend ne démarre pas (erreur `PORT` ou `JWT_SECRET`) | Vérifiez que `backend/.env` existe : `cp backend/.env.example backend/.env` |
 | Base de données vide après le redémarrage | Relancez `npm --workspace backend run db:seed` |

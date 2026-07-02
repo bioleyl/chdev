@@ -334,10 +334,16 @@ Vous avez maintenant une page complète avec :
 
 Quand vous ajoutez une nouvelle fonctionnalité frontend, vérifiez :
 
-- [ ] Types dans `frontend/src/types/models.ts`
-- [ ] Service dans `frontend/src/services/`
-- [ ] Formulaire dans `frontend/src/components/`
-- [ ] Tableau dans `frontend/src/components/`
-- [ ] View dans `frontend/src/views/`
-- [ ] Route dans `frontend/src/router/index.ts`
-- [ ] (Optionnel) Navigation dans `App.vue` (lien/menu vers la nouvelle page)
+☐ Types dans `frontend/src/types/models.ts`
+
+☐  Service dans `frontend/src/services/`
+
+☐  Formulaire dans `frontend/src/components/`
+
+☐  Tableau dans `frontend/src/components/`
+
+☐  View dans `frontend/src/views/`
+
+☐  Route dans `frontend/src/router/index.ts`
+
+☐  (Optionnel) Navigation dans `App.vue` (lien/menu vers la nouvelle page)

@@ -6,13 +6,14 @@ En WinDev, vous pouvez mettre tout dans un gestionnaire d'événement de page. M
 
 Chaque couche a **un seul rôle** :
 
-```
-Route          → "Quel chemin HTTP ? Quel middleware ? Quel handler ?"
-Middleware     → "L'utilisateur est-il authentifié ? Les données sont-elles valides ?"
-Controller     → "Quelle logique métier appliquer ? Quelle réponse renvoyer ?"
-Repository     → "Comment accéder aux données en base ?"
-Entity         → "Quelle est la structure de la table en base ?"
-```
+|Couche|Rôle|
+|------|----|
+|Route|"Quel chemin HTTP ? Quel middleware ? Quel handler ?"|
+|Middleware|"L'utilisateur est-il authentifié ? Les données sont-elles valides ?"|
+|Controller|"Quelle logique métier appliquer ? Quelle réponse renvoyer ?"|
+|Repository|"Comment accéder aux données en base ?"|
+|Entity|"Quelle est la structure de la table en base ?"|
+
 
 ## Entity — Le modèle de données
 
@@ -125,7 +126,8 @@ export class ClientRepository extends BaseRepository {
 }
 ```
 
-> **Pourquoi un repository et pas appeler TypeORM directement dans le controller ?**
+> **Pourquoi utiliser un `repository` et non pas appeler `TypeORM` directement dans le controller ?**
+>
 > - **Séparation des responsabilités** : Le controller ne devrait pas savoir comment la base de données fonctionne
 > - **Testabilité** : On peut remplacer le repository par un mock pour les tests
 > - **Réutilisation** : La même requête peut être utilisée par plusieurs controllers
@@ -133,7 +135,7 @@ export class ClientRepository extends BaseRepository {
 
 ## Controller — La logique métier
 
-Le **controller** gère la requête HTTP : il reçoit les données, appelle le repository, et renvoie la réponse.
+Le **controller** gère la requête HTTP : il reçoit les données, appelle le `repository`, et renvoie la réponse.
 
 ```typescript
 // backend/src/controllers/client.controller.ts
@@ -179,9 +181,10 @@ export const clientController = new ClientController();
 ```
 
 > **Pourquoi un controller ?**
-> - **Organisation** : Chaque resource a son fichier controller
+>
+> - **Organisation** : Chaque ressource a son fichier `controller`
 > - **Clarté** : On voit immédiatement quelles opérations HTTP sont supportées
-> - **Réutilisation** : Le même controller peut être utilisé par plusieurs routes
+> - **Réutilisation** : Le même `controller` peut être utilisé par plusieurs routes
 
 ## Routes — L'entrée HTTP
 
@@ -240,8 +243,9 @@ router.use('/clients', clientsRouter);
 ```
 
 > **Pourquoi un fichier de routes séparé ?**
-> - **Lisibilité** : On voit toutes les routes d'une resource au même endroit
-> - **Modularité** : Chaque resource a son fichier, le `index.ts` les assemble
+>
+> - **Lisibilité** : On voit toutes les routes d'une ressource au même endroit
+> - **Modularité** : Chaque ressource a son fichier, le `index.ts` les assemble
 > - **Middlewares par route** : On applique auth, validation, pagination de façon fine
 
 ## Schéma Zod — La validation partagée
@@ -262,7 +266,7 @@ export type CreateClientInput = z.infer<typeof createClientSchema>;
 
 ## Résumé — Le cycle de vie complet
 
-```
+```bash
 POST /api/clients
   │
   ├─ Route: clients.routes.ts → POST '/'

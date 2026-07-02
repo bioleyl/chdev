@@ -1,8 +1,8 @@
-# Typescript avancé: les **utility types**
+# TypeScript avancé: les **utility types**
 
-## 1. La base: L'interface Personne
+## 1. La base: L'interface `Personne`
 
-Commençons par quelque chose de simple. Une classe Windev a des propriétés. Ici, nous avons une interface appelée `Personne`. Elle a une clé `id`, une clé `firstName` et une clé `age`. Elle a aussi deux propriétés optionnelles: `department` et `building`.
+Commençons par quelque chose de simple. Une classe WinDev a des propriétés. Ici, nous avons une interface appelée `Personne`. Elle a une clé `id`, une clé `firstName` et une clé `age`. Elle a aussi deux propriétés optionnelles : `department` et `building`.
 
 ```typescript
 interface Personne {
@@ -16,22 +16,23 @@ interface Personne {
 
 ## 2. Une fonction simple pour tester
 
-Disons que nous voulons afficher les informations d'une personne. En TypeScript, quand vous écrivez une variable dans une interpolation (entre `${}`), vous devez souvent
-dire à TypeScript quel type cette variable est. Sinon, il va se plaindre.
+Disons que nous voulons afficher les informations d'une personne. En TypeScript, le compilateur infère généralement les types, mais il peut se plaindre quand vous utilisez une propriété optionnelle sans vérifier qu'elle est définie.
+
+Par exemple, `department?: string` signifie que la valeur peut être `undefined`, et certaines opérations (ex. `.toUpperCase()`) nécessitent une vérification.
 
 ```typescript
 const personne: Personne = {
   id: "12345",
   firstName: "Virginie",
   age: 44,
-}
+};
 
 console.log(`La personne ${personne.id} s'appelle ${personne.firstName} et a ${personne.age} ans.`);
-console.log(personne.department)
+console.log(personne.department?.toUpperCase() ?? "(sans département)");
 
 ```
 
-Mais attendez, que se passe-t-il si `personne.department `n'est pas défini ? Si vous essayez d'accéder à `personne.department` sans vérification préalable, TypeScript va vous dire: "C'est sûr ?". C'est pour cela qu'il faut parfois forcer le type.
+Mais attendez, que se passe-t-il si `personne.department`n'est pas défini ? Si vous essayez d'appeler une méthode sur `personne.department` sans vérification, TypeScript signalera que la valeur peut être `undefined` (ex. `personne.department.toUpperCase()`). Utilisez une vérification, `?.` ou `??`.
 
 ## 3. Surcharge(Extra) : Ajouter des propriétés
 
@@ -76,7 +77,8 @@ Au contraire de `Required`, l'outil `Partial` permet de rendre une ou plusieurs 
 Par exemple, pour rendre seulement `department` et `building` optionnelles dans `PersonneObligatoire`:
 
 ```typescript
-interface PersonnePartiel extends Omit<Required<Personne>, "department" | "building"> {
+interface PersonneDeptBatOptionnels extends Omit<Required<Personne>,
+"department" | "building"> {
   department?: string;
   building?: string;
 }
@@ -89,13 +91,7 @@ type PersonneTouteOptionnelle = Partial<Personne>;
 ```
 
 Maintenant, `PersonneTouteOptionnelle` a toutes ses propriétés optionnelles, même `id` et `firstName`. Vous pouvez créer une instance vide ou partiellement remplie.
-
-```typescript
-interface PersonnePartiel extends Omit<Required<Personne>, "department" | "building"> {
-  department?: string;
-  building?: string;
-}
-```
+*(La définition de `PersonnePartiel` a déjà été montrée plus haut ; on passe directement à l'exemple d'objet partiel.)*
 
 ```typescript
 const personnePartielle: PersonneTouteOptionnelle = {
@@ -139,7 +135,7 @@ type PersonnePartiel = Partial<Personne>;
 const personne2: Personne = {
   id: "1",
   firstName: "Bob",
-  age: 25
+  age: 25,
   // department et building sont optionnels, on peut les omettre
 };
 ```
@@ -169,6 +165,6 @@ const personnePartielle: PersonnePartiel = {
 ```
 
 ```typescript
-console.log(`La personne ${personne.id} s'appelle ${personne.firstName} et a ${personne.age} ans.`);
-console.log(`Le manager ${personneManager.id} s'appelle ${personneManager.firstName} et a ${personneManager.age} ans.`);
+console.log(`La personne ${personne2.id} s'appelle ${personne2.firstName} et a ${personne2.age} ans.`);
+console.log(`Le manager ${personneManager2.id} s'appelle ${personneManager2.firstName} et a ${personneManager2.age} ans.`);
 ```

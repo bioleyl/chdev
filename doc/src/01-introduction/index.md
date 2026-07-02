@@ -9,7 +9,7 @@ CHDev est une application web complète permettant la gestion de **prestations**
 
 ## Architecture globale
 
-```
+```bash
 chdev/
 ├── common/          ← Code partagé (schémas de validation, types)
 ├── backend/         ← Serveur API (Express + TypeORM + SQLite)
@@ -19,6 +19,10 @@ chdev/
 └── package.json     ← Configuration racine (monorepo)
 ```
 
+## Schéma de l'application
+
+![Schéma de l'application](./images/http-api-schema.jpeg)
+
 ## Monorepo — Un seul dépôt, plusieurs packages
 
 En WinDev, vous avez l'habitude d'avoir une application avec ses fichiers, ses classes, ses formulaires dans un seul projet. Ici, on utilise un **monorepo** : un seul dépôt Git qui contient plusieurs **packages** (sous-projets) qui communiquent entre eux.
@@ -26,7 +30,7 @@ En WinDev, vous avez l'habitude d'avoir une application avec ses fichiers, ses c
 ### Pourquoi un monorepo ?
 
 | Avantage | Explication |
-|----------|-------------|
+| ---------- | ------------- |
 | **Schémas partagés** | Les règles de validation (Zod) sont dans `common/` et utilisées par le backend ET le frontend |
 | **Une seule version** | Le risque que le frontend et le backend aient des versions différentes d'un même type est éliminé. |
 | **Un seul `git clone`** | Tout est accessible immédiatement |

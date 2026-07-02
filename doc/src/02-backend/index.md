@@ -12,7 +12,7 @@
 
 ## Structure du backend
 
-```
+```bash
 backend/src/
 ├── index.ts                    # Point d'entrée (lance le serveur)
 ├── app.ts                      # Configuration Express (middlewares globaux, routes)
@@ -28,7 +28,7 @@ backend/src/
 
 ## Comment ça fonctionne — Le flux d'une requête
 
-```
+```bash
 Client → Route → Middleware(s) → Controller → Repository → Base de données
                   ↓                    ↓
               Validation          Logique métier
@@ -62,7 +62,7 @@ npm --workspace backend run db:seed
 
 Le backend lit les variables d'environnement depuis un fichier `.env` :
 
-```
+```Dotenv
 PORT=3000
 DB_PATH=./data/chdev.db
 JWT_SECRET=votre-secret-ici
