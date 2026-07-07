@@ -8,7 +8,7 @@ Un **LLM** (Large Language Model) est un réseau de neurones artificielles entra
 
 ### Comment ça fonctionne (simplifié)
 
-```
+```bash
 Vous tapez : "Crée un controller pour les factures"
        ↓
 Le modèle analyse le texte mot par mot (en fait, "token" par "token")
@@ -45,9 +45,7 @@ Certains modèles ont un mode **raisonnement** (ou "thinking") : avant de répon
 
 Un modèle n'a **aucune mémoire** entre deux conversations. Chaque session commence à zéro. Le **contexte** est tout ce que le modèle "voit" dans la conversation actuelle :
 
-```
-Contexte = Vos messages + Réponses du modèle + Contenu des fichiers lus + Historique
-```
+>Le **Contexte** consiste en la somme de vos **messages**, des **réponses du modèle**, du c**ontenu des fichiers lus** et, finalement, de l'**historique**
 
 Chaque modèle a une **fenêtre de contexte** maximale (nombre de tokens) :
 
