@@ -1091,18 +1091,18 @@ const afficherResume = (data: { nom: string; email: string }) => {
 
 ```vue
 <template>
-   <v-card>
+  <v-card>
     <v-card-title>Inscription</v-card-title>
     <v-card-text>
       <v-text-field v-model="modele.nom" label="Nom" />
       <v-text-field v-model="modele.email" label="Email" type="email" />
     </v-card-text>
-     <v-card-actions>
-       <v-btn color="primary" @click="onSoumettre">S'inscrire</v-btn>
-       <v-btn variant="text" @click="$emit('annuler')">Annuler</v-btn>
-     </v-card-actions>
-   </v-card>
- </template>
+    <v-card-actions>
+      <v-btn color="primary" @click="onSoumettre">S'inscrire</v-btn>
+      <v-btn variant="text" @click="$emit('annuler')">Annuler</v-btn>
+    </v-card-actions>
+  </v-card>
+</template>
 ```
 >
 > Avec `defineModel`, l'objet `modele` est un ref réactif. Modifier `modele.nom` ou `modele.email` modifie automatiquement l'objet partagé avec le parent — pas besoin de spread ni d'émettre manuellement `update:modele`. Les champs internes utilisent `v-model` directement sur les propriétés de l'objet.
