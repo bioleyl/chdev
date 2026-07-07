@@ -7,6 +7,7 @@ Avant d'aborder `ref` et `reactive`, il faut comprendre **ce qu'elles ont en com
 > **Analogie WinDev** : La réactivité, c'est comme quand vous modifiez la valeur d'un champ texte — tous les endroits qui affichent cette valeur se mettent à jour automatiquement, sans que vous ayez à le demander. En WinDev, c'est le moteur visuel qui gère ça. En Vue, c'est le framework qui le fait pour vous.
 
 Quand une donnée est réactive :
+
 1. Vue **suit** toutes les lectures de cette donnée
 2. Quand la donnée **change**, Vue **met à jour** l'interface automatiquement
 3. Vue **relance** les calculs (`computed`) et les effets (`watch`) qui dépendent de cette donnée
@@ -244,6 +245,7 @@ const isLoading = ref(false);
 ```
 
 On utilise `ref()` même pour les objets, car :
+
 1. C'est plus facile de réassigner l'objet entier (`pagination.value = {...}`)
 2. Pas de piège avec la destructuration
 3. C'est cohérent partout dans le projet
@@ -276,8 +278,7 @@ utilisateur.value.nom = 'Charlie';             // ❌ PAS notifié — modificat
 
 Créez un compteur avec `ref()` qui s'incrémente quand on clique sur un bouton. Affichez la valeur dans le template.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```vue
 <script setup lang="ts">
@@ -299,11 +300,12 @@ function incrementer() {
 ```
 
 **Explications :**
+
 - `ref(0)` crée un compteur initialisé à 0
 - `.value` est obligatoire dans le `<script>` pour lire et modifier
 - Dans le `<template>`, `{{ compteur }}` fonctionne directement
 
-</details>
+:::
 
 ---
 
@@ -311,8 +313,7 @@ function incrementer() {
 
 Créez un objet `utilisateur` avec `reactive()` contenant `nom` et `age`. Ajoutez un bouton qui incrémente l'âge.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```vue
 <script setup lang="ts">
@@ -337,11 +338,12 @@ function vieillir() {
 ```
 
 **Explications :**
+
 - `reactive()` crée un objet dont toutes les propriétés sont réactives
 - On accède aux propriétés directement, sans `.value`
 - `utilisateur.age++` est équivalent à `utilisateur.age = utilisateur.age + 1`
 
-</details>
+:::
 
 ---
 
@@ -367,8 +369,7 @@ function vieillir() {
 </template>
 ```
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 **La réponse : l'interface NE SE MET PAS À JOUR.**
 
@@ -383,11 +384,12 @@ function vieillir() {
 ```
 
 **Explications :**
+
 - La destructuration crée une **copie** des valeurs — pas de lien avec l'objet original
 - Pour garder la réactivité, il faut toujours passer par l'objet `reactive`
 - C'est le piège le plus courant avec `reactive()`
 
-</details>
+:::
 
 ---
 
@@ -395,8 +397,7 @@ function vieillir() {
 
 Créez un formulaire avec 3 champs (nom, prénom, email) en utilisant **uniquement `ref()`**. Ensuite, refaites-le avec **uniquement `reactive()`**. Comparez les deux approches.
 
-<details>
-<summary>🔽 Voir la solution avec ref()</summary>
+::: details 🔽 Voir la solution avec `ref()`
 
 ```vue
 <script setup lang="ts">
@@ -421,10 +422,9 @@ function soumettre() {
 </template>
 ```
 
-</details>
+:::
 
-<details>
-<summary>🔽 Voir la solution avec reactive()</summary>
+::: details 🔽 Voir la solution avec `reactive()`
 
 ```vue
 <script setup lang="ts">
@@ -451,9 +451,10 @@ function soumettre() {
 </template>
 ```
 
-</details>
+:::
 
 **Explications :**
+
 - Avec `ref()`, on a 3 variables séparées, chacune avec `.value`
 - Avec `reactive()`, on a un seul objet regroupé, accès direct
 - `v-model` fonctionne dans les deux cas (Vue gère `.value` ou accès direct automatiquement)
@@ -465,8 +466,7 @@ function soumettre() {
 
 Simulez une réponse API : commencez avec un objet `ref(null)`, puis après un délai de 2 secondes, affectez un objet complet. Comparez avec `reactive()`.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```vue
 <script setup lang="ts">
@@ -491,12 +491,13 @@ function chargerDonnees() {
 ```
 
 **Explications :**
+
 - `ref(null)` permet de commencer avec `null` (typage explicite)
 - `utilisateur.value = {...}` réassigne tout l'objet — la réactivité est préservée
 - Avec `reactive()`, on ne pourrait pas commencer à `null`
 - C'est le pattern standard pour les réponses API dans CHDev
 
-</details>
+:::
 
 ---
 

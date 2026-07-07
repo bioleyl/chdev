@@ -12,7 +12,7 @@
 
 ## Structure du frontend
 
-```
+```bash
 frontend/src/
 ├── main.ts              # Point d'entrée (crée l'app Vue, monte Vuetify, Router)
 ├── App.vue              # Composant racine
@@ -27,7 +27,7 @@ frontend/src/
 
 ## Comment ça fonctionne — Le flux d'une action utilisateur
 
-```
+```bash
 Utilisateur clique → Vue Router → View → Service → API Backend
      ↑                                                        ↓
   Mise à jour UI ← Réponse JSON ← ← ← ← ← ← ← ← ← ← ← ← ← ←
