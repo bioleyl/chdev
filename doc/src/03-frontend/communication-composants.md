@@ -54,7 +54,9 @@ On peut y accéder directement dans le template ou le script :
   <!-- Dans le template, les props sont directement accessibles -->
   <p>Désigné : {{ initialData?.name }}</p>
 </template>
+```
 
+```typescript
 <script setup lang="ts">
 const props = defineProps<{
   initialData?: { name?: string; description?: string };
@@ -71,14 +73,14 @@ Le parent utilise les `props` comme des attributs sur la balise du composant enf
 
 ```vue
 <!-- frontend/src/views/InvoicesView.vue -->
-<InvoiceModal
+<InvoiceModal>
   v-model="modalOpen"
   :invoice="selectedInvoice"
   :is-creating="isCreating"
   :schema="schema"
   @cancel="handleCancel"
   @saved="handleModalSaved"
-/>
+</InvoiceModal>
 ```
 
 > **Règle importante** : Le `:` devant `initialData` signifie **liaison dynamique** (`v-bind`). Sans le `:`, la chaîne `"exampleSelected"` serait passée telle quelle au lieu de la variable.
@@ -107,7 +109,7 @@ const props = defineProps<{
   maxItems: {
     type: Number;
     default: 10;
-  };
+  }>;
 
   // Valeur par défaut en fonction d'autres props
   computedDefault: {
@@ -168,21 +170,21 @@ const onSubmit = handleSubmit((values) => {
 Le parent utilise `@` (raccourci de `v-on`) pour écouter les évents :
 
 ```vue
-<InvoiceModal
+<InvoiceModal>
   v-model="modalOpen"
   :invoice="selectedInvoice"
   :is-creating="isCreating"
   :schema="schema"
   @cancel="handleCancel"
   @saved="handleModalSaved"
-/>
+</InvoiceModal>
 ```
 
 ```typescript
 const handleModalSaved = (data: { clientId: number; date?: string }) => {
   // Le parent reçoit les données envoyées par l'enfant
   InvoiceService.create(data).then(() => {
-    // Rafraîchir la liste, etc.
+  // Rafraîchir la liste, etc.
   });
 };
 
@@ -195,7 +197,7 @@ const closeDialog = () => {
 
 ### Schéma complet de communication
 
-```bash
+```
 ┌─────────────────────────────────────────────────────────────┐
 │  PARENT (InvoicesView.vue)                                  │
 │                                                             │
@@ -255,23 +257,25 @@ const closeDialog = () => {
 
 **v-model** est une syntaxe raccourcie qui combine **une prop** + **un événement** en une seule déclaration. C'est l'outil idéal pour les formulaires et les champs de saisie.
 
-### Le problème que résout v-model
+### Le problème que résout `v-model`
 
 Sans `v-model`, chaque champ de formulaire demande beaucoup de code :
 
 ```vue
 <!-- Sans v-model — verbeux -->
-<v-text-field
+<v-text-field>
   :modelValue="nom.value"
   @update:modelValue="nom.value = $event"
-/>
+</v-text-field>
 ```
 
 Avec `v-model`, c'est une seule ligne :
 
 ```vue
 <!-- Avec v-model — concis -->
-<v-text-field v-model="nom.value" />
+<v-text-field>
+  v-model="nom.value"
+</v-text-field>
 ```
 
 ### Comment fonctionne `v-model` en détail
@@ -296,7 +300,7 @@ Pour qu'un composant enfant supporte `v-model`, il doit :
 1. **Déclarer** la prop `modelValue`
 2. **Émettre** l'événement `update:modelValue`
 
-```vue
+```typescript
 <!-- v-text-field de Vuetify (simplifié) -->
 <script setup lang="ts">
 const props = defineProps<{
@@ -308,7 +312,9 @@ const emit = defineEmits<{
   'update:modelValue': [value: string];  // ← Notifie le parent
 }>();
 </script>
+```
 
+```vue
 <template>
   <div class="text-field">
     <label>{{ label }}</label>
@@ -326,15 +332,15 @@ Un composant peut accepter **plusieurs** `v-model` en spécifiant des `modifiers
 
 ```vue
 <!-- Le parent -->
-<SearchFilter
+<SearchFilter>
   v-model:query="recherche"
   v-model:status="filtreStatus"
   v-model:date="dateFiltre"
-/>
+</SearchFilter>
 ```
 
-```vue
-<!-- L'enfant -->
+```typescript
+// L'enfant
 <script setup lang="ts">
 const props = defineProps<{
   query: string;
@@ -372,7 +378,7 @@ Vue 3.4 a introduit **`defineModel`**, un macro qui remplace la double déclarat
 
 Sans `defineModel`, créer un composant qui supporte `v-model` demande beaucoup de code :
 
-```vue
+```typescript
 <script setup lang="ts">
 // 1. Déclarer la prop
 const props = defineProps<{
@@ -399,8 +405,8 @@ C'est **répétitif** : on déclare une prop `modelValue` et un événement `upd
 
 `defineModel()` crée automatiquement la prop `modelValue` ET l'événement `update:modelValue` en une seule ligne :
 
-```vue
-<!-- Avant (Vue 3.3 et moins) -->
+```typescript
+// Avant (Vue 3.3 et moins) -->
 <script setup lang="ts">
 const props = defineProps<{ modelValue: string }>();
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
@@ -410,7 +416,7 @@ function onUpdate(value: string) {
 }
 </script>
 
-<!-- Après (Vue 3.4+) -->
+// Après (Vue 3.4+) -->
 <script setup lang="ts">
 const modele = defineModel<string>();
 
@@ -433,7 +439,7 @@ function onUpdate(value: string) {
 `modele.value`       →  lit la valeur du parent
 `modele.value` = x   →  émet `update:modelValue` avec x
 
-```vue
+```typescript
 <script setup lang="ts">
 // Le ref réactif est lié automatiquement au parent
 const modele = defineModel<string>();
@@ -467,14 +473,12 @@ const modele = defineModel<{ nom: string; email: string }>();
 `defineModel` accepte un objet d'options pour affiner le comportement :
 
 ```typescript
+// default: Valeur par défaut (optionnel)
+// get: Transforme la valeur reçue du parent
+// set: Transforme la valeur envoyée au parent
 const modele = defineModel<string>({
-  // Valeur par défaut (optionnel)
   default: '',
-
-  // Transforme la valeur reçue du parent
   get: (val) => val?.trim().toLowerCase(),
-
-  // Transforme la valeur envoyée au parent
   set: (val) => val.toUpperCase(),
 });
 ```
@@ -496,8 +500,8 @@ Comme `v-model`, `defineModel` supporte les **modifiers** :
 <MonInput v-model.trim="texte" />
 ```
 
-```vue
-<!-- Enfant -->
+```typescript
+// Enfant
 <script setup lang="ts">
 const modele = defineModel<string>({
   // .trim appliqué automatiquement
@@ -512,13 +516,13 @@ Plusieurs `v-model` sur le même composant avec des noms :
 
 ```vue
 <!-- Parent -->
-<RechercheForm
+<RechercheForm>
   v-model:query="recherche"
   v-model:filters="filtres"
-/>
+</RechercheForm>
 ```
 
-```vue
+```typescript
 <!-- Enfant -->
 <script setup lang="ts">
 const query = defineModel<string>({ path: 'query' });
@@ -530,8 +534,8 @@ const filters = defineModel<FiltersType>({ path: 'filters' });
 
 Voici un exemple complet — le même composant, avant et après `defineModel` :
 
-```vue
-<!-- AVANT : version manuelle (Vue 3.3 et moins) -->
+```typescript
+// AVANT : version manuelle (Vue 3.3 et moins) -->
 <script setup lang="ts">
 const props = defineProps<{
   modelValue: string;
@@ -542,7 +546,9 @@ const emit = defineEmits<{
   'update:modelValue': [value: string];
 }>();
 </script>
+```
 
+```vue
 <template>
   <div>
     <label>{{ label }}</label>
@@ -554,8 +560,8 @@ const emit = defineEmits<{
 </template>
 ```
 
-```vue
-<!-- APRÈS : version avec defineModel (Vue 3.4+) -->
+```typescript
+// APRÈS : version avec defineModel (Vue 3.4+) -->
 <script setup lang="ts">
 const modele = defineModel<string>();
 defineProps<{ label: string }>();
@@ -606,16 +612,18 @@ Voici un exemple tiré du projet CHDev pour illustrer le tout ensemble.
 
 ```vue
 <template>
-  <InvoiceModal
+  <InvoiceModal>
     v-model="modalOpen"
     :invoice="selectedInvoice"
     :is-creating="isCreating"
     :schema="schema"
     @cancel="handleCancel"
     @saved="handleModalSaved"
-  />
+  </InvoiceModal>
 </template>
+```
 
+```typescript
 <script setup lang="ts">
 const modalOpen = ref<boolean>(false);
 const selectedInvoice = ref<Invoice | null>(null);
@@ -668,7 +676,9 @@ async function handleModalSaved(value: CreateInvoiceInput | UpdateInvoiceInput) 
     </v-card>
   </v-dialog>
 </template>
+```
 
+```typescript
 <script setup lang="ts">
 const props = defineProps<{
   modelValue: boolean;
@@ -719,7 +729,9 @@ function handleCancel() {
     </template>
   </GenericForm>
 </template>
+```
 
+```typescript
 <script setup lang="ts">
 const props = defineProps<{
   schema: TSchema;
@@ -736,28 +748,24 @@ const emit = defineEmits<{
 
 ### Flux complet d'une soumission
 
+```bash
 1. L'utilisateur clique "Enregistrer" dans GenericForm (enfant)
-
                           ↓
 2. Le formulaire est validé par useZodForm (Zod directement)
-
                           ↓
 3. `emit('submit', result.data)` envoie les données au parent
-
                           ↓
 4. InvoicesView (parent) reçoit via `@saved="handleModalSaved"`
-
                           ↓
 5. Le parent décide quoi faire : `create()` ou `update()`
-
                           ↓
 6. Le parent appelle `emit('cancel')` pour fermer la boîte de dialogue
-
                           ↓
 7. InvoiceModal (enfant) reçoit via `@cancel="handleCancel"`
-
                           ↓
 8.  Le parent ferme la boîte de dialogue
+```
+
 ---
 
 ## Exercices pratiques
@@ -768,28 +776,29 @@ const emit = defineEmits<{
 
 Créez un composant `Bonjour.vue` qui affiche "Bonjour, {nom} !" avec un style coloré. Le nom est passé via une prop.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
-```vue
-<!-- frontend/src/components/Bonjour.vue -->
+```typescript
+// frontend/src/components/Bonjour.vue -->
 <script setup lang="ts">
 const props = defineProps<{
   nom: string;
 }>();
 </script>
+```
 
+```vue
 <template>
   <p class="text-primary text-h6">Bonjour, {{ props.nom }} !</p>
 </template>
 ```
 
 **Explications :**
+
 - `defineProps<{ nom: string }>()` déclare une prop obligatoire `nom`
 - Dans le template, `props.nom` affiche la valeur passée par le parent
 - Le composant est **pur** : il ne fait qu'afficher, pas de logique métier
-
-</details>
+:::
 
 ---
 
@@ -797,8 +806,7 @@ const props = defineProps<{
 
 Créez un composant `App.vue` (ou une view) qui utilise `Bonjour.vue` avec différents prénoms.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
 ```vue
 <template>
@@ -817,11 +825,12 @@ const prenomActuel = ref('Charlie');
 ```
 
 **Explications :**
+
 - `<Bonjour nom="Alice" />` passe la chaîne littérale `"Alice"`
 - `<Bonjour :nom="prenomActuel" />` utilise `:` pour passer la variable réactive `prenomActuel`
 - Si vous changez `prenomActuel.value` ailleurs, l'affichage se met à jour automatiquement (réactivité)
 
-</details>
+:::
 
 ---
 
@@ -829,11 +838,10 @@ const prenomActuel = ref('Charlie');
 
 Créez un composant `Compteur.vue` avec des boutons +1 et -1. Quand on clique, l'enfant **émets** un événement avec le nouveau compteur. Le parent **affiche** le compteur courant.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
-```vue
-<!-- frontend/src/components/Compteur.vue -->
+```typescript
+// frontend/src/components/Compteur.vue -->
 <script setup lang="ts">
 const props = defineProps<{
   valeur: number;
@@ -851,7 +859,9 @@ const diminuer = () => {
   emit('change', props.valeur - 1);
 };
 </script>
+```
 
+```vue
 <template>
   <div class="d-flex ga-2 align-center">
     <v-btn icon @click="diminuer">−</v-btn>
@@ -866,7 +876,9 @@ const diminuer = () => {
 <template>
   <Compteur :valeur="compteur" @change="compteur = $event" />
 </template>
+```
 
+```typescript
 <script setup lang="ts">
 import Compteur from './Compteur.vue';
 
@@ -875,12 +887,13 @@ const compteur = ref(0);
 ```
 
 **Explications :**
+
 - L'enfant **ne garde pas** son propre compteur — il lit `props.valeur` et émet `change` quand on clique
 - Le parent **gère** le compteur (`ref(0)`) et le met à jour via `@change="compteur = $event"`
 - C'est le pattern **controlled** : l'enfant est une "vue" contrôlée par le parent
 - `$event` est une variable spéciale disponible dans les handlers d'événements — elle contient les données transmises par `emit()`
 
-</details>
+:::
 
 ---
 
@@ -888,11 +901,10 @@ const compteur = ref(0);
 
 Créez un composant `MonInput.vue` qui supporte `v-model`. Il doit afficher une valeur et notifier le parent à chaque changement.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
-```vue
-<!-- frontend/src/components/MonInput.vue -->
+```typescript
+// frontend/src/components/MonInput.vue
 <script setup lang="ts">
 // Version manuelle (props + emits)
 const props = defineProps<{
@@ -909,15 +921,17 @@ const onInput = (event: Event) => {
   emit('update:modelValue', valeur);
 };
 </script>
+```
 
+```vue
 <template>
   <div class="d-flex flex-column">
     <label class="text-subtitle-2">{{ label }}</label>
-    <input
+    <input>
       :value="props.modelValue"
       @input="onInput"
       class="border rounded"
-    />
+    <input/>
   </div>
 </template>
 ```
@@ -929,7 +943,9 @@ const onInput = (event: Event) => {
   <MonInput v-model="nom" label="Nom" />
   <p>Salutation : {{ prenom }} {{ nom }}</p>
 </template>
+```
 
+```typescript
 <script setup lang="ts">
 import MonInput from './MonInput.vue';
 
@@ -939,44 +955,47 @@ const nom = ref('Dupont');
 ```
 
 **Explications :**
+
 - `v-model="prenom"` est équivalent à `:modelValue="prenom"` + `@update:modelValue="prenom = $event"`
 - À chaque `@input`, l'enfant émet `update:modelValue` avec la nouvelle valeur
 - Le parent met à jour `prenom.value` et l'affichage se met à jour automatiquement
 - Ce pattern est exactement ce que font les champs Vuetify (`v-text-field`, `v-number-input`) utilisés dans `GenericForm` et les formulaires de CHDev
 
-> 💡 **Version avec defineModel** :
-> ```vue
-> <script setup lang="ts">
-> const modele = defineModel<string>();
-> defineProps<{ label: string }>();
-> </script>
-> <template>
->   <div class="d-flex flex-column">
->     <label class="text-subtitle-2">{{ label }}</label>
->     <input v-model="modele" class="border rounded" />
->   </div>
-> </template>
-> ```
-> La même chose en **5 lignes** au lieu de **20** — le résultat est identique.
+ 💡 **Version avec defineModel** :
 
-</details>
+```typescript
+  <script setup lang="ts">
+  const modele = defineModel<string>();
+  defineProps<{ label: string }>();
+  </script>
+  <template>
+    <div class="d-flex flex-column">
+      <label class="text-subtitle-2">{{ label }}</label>
+      <input v-model="modele" class="border rounded" />
+    </div>
+  </template>
+  ```
+
+La même chose en **5 lignes** au lieu de **20** — le résultat est identique.
+
+:::
 
 ---
 
 ### Exercice 5 (bonus) — Formulaire complet avec validation
 
 Créez un formulaire d'inscription composé de :
+
 - Un champ `v-model` pour le nom
 - Un champ `v-model` pour l'email
 - Un bouton "S'inscrire" qui émet un événement avec les données
 
 Le parent affiche un résumé des informations saisies.
 
-<details>
-<summary>🔽 Voir la solution</summary>
+::: details 🔽 Voir la solution
 
-```vue
-<!-- frontend/src/components/FormInscription.vue -->
+```typescript
+// frontend/src/components/FormInscription.vue -->
 <script setup lang="ts">
 const props = defineProps<{
   modele: {
@@ -996,7 +1015,9 @@ const onSoumettre = () => {
   }
 };
 </script>
+```
 
+```vue
 <template>
   <v-card>
     <v-card-title>Inscription</v-card-title>
@@ -1034,7 +1055,9 @@ const onSoumettre = () => {
     Merci {{ resume.nom }} ! Un email de confirmation a été envoyé à {{ resume.email }}.
   </v-alert>
 </template>
+```
 
+```typescript
 <script setup lang="ts">
 import FormInscription from './FormInscription.vue';
 
@@ -1048,6 +1071,7 @@ const afficherResume = (data: { nom: string; email: string }) => {
 ```
 
 **Explications :**
+
 - `v-model:modele` permet de passer un objet entier en v-model (pas seulement une primitive)
 - À chaque changement de nom ou email, l'enfant émet `update:modele` avec un nouvel objet (spread `...props.modele`)
 - Le bouton "S'inscrire" émet `inscrit` avec les données validées
@@ -1055,30 +1079,35 @@ const afficherResume = (data: { nom: string; email: string }) => {
 - **Astuce** : Le spread `...props.modele` crée un nouvel objet — c'est important pour que Vue détecte le changement
 
 > 💡 **Version avec defineModel** pour les champs internes :
-> ```vue
-> <script setup lang="ts">
-> const modele = defineModel<{
->   nom: string;
->   email: string;
-> }>();
-> </script>
-> <template>
->   <v-card>
->     <v-card-title>Inscription</v-card-title>
->     <v-card-text>
->       <v-text-field v-model="modele.nom" label="Nom" />
->       <v-text-field v-model="modele.email" label="Email" type="email" />
->     </v-card-text>
->     <v-card-actions>
->       <v-btn color="primary" @click="onSoumettre">S'inscrire</v-btn>
->       <v-btn variant="text" @click="$emit('annuler')">Annuler</v-btn>
->     </v-card-actions>
->   </v-card>
-> </template>
-> ```
+
+ ```typescript
+ <script setup lang="ts">
+ const modele = defineModel<{
+    nom: string;
+    email: string;
+ }>();
+ </script>
+```
+
+```vue
+<template>
+  <v-card>
+    <v-card-title>Inscription</v-card-title>
+    <v-card-text>
+      <v-text-field v-model="modele.nom" label="Nom" />
+      <v-text-field v-model="modele.email" label="Email" type="email" />
+    </v-card-text>
+    <v-card-actions>
+      <v-btn color="primary" @click="onSoumettre">S'inscrire</v-btn>
+      <v-btn variant="text" @click="$emit('annuler')">Annuler</v-btn>
+    </v-card-actions>
+  </v-card>
+</template>
+```
+>
 > Avec `defineModel`, l'objet `modele` est un ref réactif. Modifier `modele.nom` ou `modele.email` modifie automatiquement l'objet partagé avec le parent — pas besoin de spread ni d'émettre manuellement `update:modele`. Les champs internes utilisent `v-model` directement sur les propriétés de l'objet.
 
-</details>
+:::
 
 ---
 

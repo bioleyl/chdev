@@ -19,7 +19,7 @@ Cette section vous explique **ce que c'est**, **à quoi ça sert**, et **comment
 
 ## Comment ça marche — Le flux
 
-```
+```bash
 Vous (l'utilisateur)
     ↓
 Agent (l'environnement — pi, Claude Code, Cursor…)

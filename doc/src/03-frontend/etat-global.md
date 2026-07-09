@@ -4,7 +4,7 @@
 
 Dans une application Vue, chaque composant gère ses propres données avec `ref()` et `reactive()`. C'est suffisant quand les données restent localisées à un composant ou à sa chaîne parent/enfant. Mais que se passe-t-il quand **plusieurs composants éloignés** dans l'arborescence ont besoin de partager les mêmes données ?
 
-```
+```bash
 View A
   └── Component 1
         └── Component 2 (a besoin de la donnée)
@@ -20,9 +20,9 @@ Passer cette donnée de View A à Component 2, puis de View B à Component Y, de
 
 ### Comment ça fonctionne
 
-```
+```bash
 ┌─────────────────────────────────────────────┐
-│              Store (état global)              │
+│              Store (état global)            │
 │  ┌───────────────────────────────────────┐  │
 │  │  utilisateur : { nom: "Alice" }       │  │
 │  │  theme: "dark"                        │  │
@@ -36,6 +36,7 @@ Passer cette donnée de View A à Component 2, puis de View B à Component Y, de
 ```
 
 Le **store** est un objet centralisé. Les composants peuvent :
+
 1. **Lire** des valeurs depuis le store (réactivité automatique)
 2. **Modifier** des valeurs en appelant des **mutations** (Vuex) ou des **actions** (Pinia)
 
@@ -216,7 +217,7 @@ useUIStore()       // États UI
 
 Chaque store est un fichier séparé, et les développeurs doivent naviguer entre plusieurs fichiers pour comprendre comment les données sont liées. Au final, **la logique métier est dispersée** entre les composants et les stores.
 
-```
+```bash
 Utilisateur clique "Ajouter au panier"
        │
        ▼
@@ -251,6 +252,7 @@ Ce cours s'adresse à des développeurs qui découvrent **les fondamentaux** de 
 ### 1. Le projet CHDev n'en a pas besoin
 
 L'architecture actuelle du projet fonctionne parfaitement avec les mécanismes natifs de Vue :
+
 - **Props + events** pour la communication parent/enfant
 - **Composables** (`useLoading`, etc.) pour la logique réutilisable
 - **Services** pour la communication API
@@ -261,6 +263,7 @@ Ajouter un store introduirait de la complexité **sans bénéfice** dans le cont
 ### 2. Comprendre d'abord les bases
 
 Il est essentiel de **maîtriser les mécanismes natifs** avant d'ajouter un outil externe :
+
 - Savoir quand props + events suffisent
 - Savoir quand un composable est plus approprié
 - Comprendre le flux de données unidirectionnel
@@ -346,15 +349,15 @@ const theme = inject('theme', ref('light'));  // Récupère le thème
 
 Avant d'ajouter Vuex ou Pinia, posez-vous ces questions :
 
-- [ ] **La donnée est-elle utilisée dans plus d'un composant non lié ?**
+- ☐ **La donnée est-elle utilisée dans plus d'un composant non lié ?**
   - Si non → utilisez `ref()` dans la view parente + props/events
-- [ ] **La donnée est-elle utilisée uniquement entre parent et descendant ?**
+- ☐ **La donnée est-elle utilisée uniquement entre parent et descendant ?**
   - Si oui → utilisez `provide`/`inject`
-- [ ] **La donnée est-elle calculée à partir d'autres données ?**
+- ☐ **La donnée est-elle calculée à partir d'autres données ?**
   - Si oui → utilisez `computed()`
-- [ ] **La donnée est-elle temporaire (dialogue ouvert, champ de formulaire) ?**
+- ☐ **La donnée est-elle temporaire (dialogue ouvert, champ de formulaire) ?**
   - Si oui → utilisez `ref()` local au composant
-- [ ] **Plus de 3 composants non liés lisent ou modifient la même donnée ?**
+- ☐ **Plus de 3 composants non liés lisent ou modifient la même donnée ?**
   - → **Store justifié**
 
 Si vous avez répondu **non** à toutes les premières questions, alors un store n'est probablement pas nécessaire.

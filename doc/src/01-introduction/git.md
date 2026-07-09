@@ -1,4 +1,4 @@
-# Git — Contrôle de version
+# Git — Contrôle de version: l'outil parfait
 
 ## Qu'est-ce que Git ?
 
