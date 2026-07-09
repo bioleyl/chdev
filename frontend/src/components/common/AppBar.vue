@@ -78,6 +78,13 @@
       v-if="auth.hasPermission('VIEWER')"
       >Clients</v-btn
     >
+    <v-btn
+      data-testid="app-nav-bookings"
+      to="/bookings"
+      variant="text"
+      v-if="auth.hasPermission('VIEWER')"
+      >Bookings</v-btn
+    >
 
     <template v-if="auth.isAuthenticated()">
       <v-divider

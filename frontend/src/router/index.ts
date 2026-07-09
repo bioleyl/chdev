@@ -1,5 +1,6 @@
 import { createRouter as createVueRouter, createWebHistory } from 'vue-router';
 import { AuthService } from '@/services/auth.service';
+import BookingsView from '../views/BookingsView.vue'; //Ajout page pointages pour premier test
 import ClientView from '../views/ClientsView.vue';
 import InvoiceView from '../views/InvoicesView.vue';
 import LoginView from '../views/LoginView.vue';
@@ -27,6 +28,11 @@ const routes: Array<import('vue-router').RouteRecordRaw> = [
     path: '/prestations',
     name: 'prestations',
     component: PrestationView,
+  },
+  {
+    path: '/bookings',
+    name: 'bookings',
+    component: BookingsView,
   },
 ];
 
